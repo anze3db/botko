@@ -8,9 +8,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       with:
         version: "latest"
     - name: Lint
@@ -44,9 +44,9 @@ jobs:
       SLACK_BOT_TOKEN: "test-token"
       SLACK_SIGNING_SECRET: "test-secret"
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       with:
         enable-cache: true
         version: "latest"
@@ -68,7 +68,7 @@ jobs:
         port: ${{ secrets.SSH_PORT }}
         script: |
           bash projects/botko/.deploy/update.sh
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         # The release's commits resolve the Sentry issues they name ("Fixes BOTKO-123")
         fetch-depth: 0
